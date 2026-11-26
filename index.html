@@ -1,0 +1,405 @@
+<title>Dominikus Adhitya Prabowo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Dominikus Adhitya Prabowo, software engineer working in React Native, React, TypeScript and Go.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one reading column. A name block, a skills strip, then one row per project:
+     a narrow meta rail on the left (name, status, repo) and the story on the right.
+     Rows stack on phones. */
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --fg: #14181F;
+    --muted: #586070;
+    --line: #DCE0E8;
+    --accent: #2B54D9;
+    --accent-soft: #E7ECFC;
+    --ok: #17794A;
+    --ok-soft: #E2F3EA;
+    --wip: #8A5A00;
+    --wip-soft: #FBEFD5;
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1117; --surface: #151A23; --fg: #E8ECF3; --muted: #9AA3B5; --line: #272E3B;
+      --accent: #8AA6FF; --accent-soft: #1C2540;
+      --ok: #5FD097; --ok-soft: #153325; --wip: #F0BE62; --wip-soft: #3A2E14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E1117; --surface: #151A23; --fg: #E8ECF3; --muted: #9AA3B5; --line: #272E3B;
+    --accent: #8AA6FF; --accent-soft: #1C2540;
+    --ok: #5FD097; --ok-soft: #153325; --wip: #F0BE62; --wip-soft: #3A2E14;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+    padding-block: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  /* top bar */
+  .top { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; padding-block: 20px; font-size: 14px; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--fg); }
+
+  /* intro */
+  .intro { padding-block: 40px 36px; border-bottom: 1px solid var(--line); }
+  .intro .role { font-family: var(--font-mono); font-size: 13px; color: var(--accent); letter-spacing: .02em; margin-bottom: 14px; }
+  .intro h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.02em; }
+  .intro .lede { max-width: 62ch; margin-top: 18px; font-size: 1.08rem; color: var(--fg); }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+  .contact .email { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .contact .email span { user-select: all; overflow-wrap: anywhere; color: var(--fg); }
+  .copy { font: inherit; font-size: 12px; background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 9px; cursor: pointer; }
+  .copy:hover { color: var(--fg); border-color: var(--muted); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; margin-top: 32px; border-top: 1px solid var(--line); }
+  .skills div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+  .skills dt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+  .skills dd { margin: 0; font-size: 14.5px; }
+  .skills { margin-bottom: 0; }
+
+  /* sections */
+  section { padding-block: 44px 8px; }
+  .sec-title { font-size: 13px; font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+
+  .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px 40px; padding-block: 36px; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .rail h3 { font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; }
+  .rail .tagline { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .pill { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.wip { background: var(--wip-soft); color: var(--wip); }
+  .repo { display: block; margin-top: 12px; font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+  .private { display: block; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+  .story > p { max-width: 66ch; }
+  .story h4 { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 500; margin: 26px 0 10px; }
+
+  /* architecture flow */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+  .flow li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; min-width: 0; flex: 1 1 130px; }
+  .flow li b { display: block; font-size: 13.5px; font-weight: 600; }
+  .flow li span { display: block; font-size: 12px; color: var(--muted); }
+  .flow li:not(:last-child)::after { content: "\2192"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 14px; z-index: 1; }
+  .flow-note { margin-top: 12px; max-width: 66ch; color: var(--muted); font-size: 15px; }
+
+  .points { display: grid; gap: 10px; max-width: 70ch; }
+  .points li { padding-left: 16px; position: relative; font-size: 15.5px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 2px; background: var(--accent); }
+  .points b { font-weight: 600; }
+
+  .kv { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0; max-width: 70ch; font-size: 15px; }
+  .kv dt, .kv dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .kv dt { font-weight: 600; }
+
+  .stack { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack span { font-family: var(--font-mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+  .quote { max-width: 66ch; font-size: 1.02rem; }
+  .small-list { display: grid; gap: 12px; max-width: 70ch; }
+
+  footer { margin-top: 56px; padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+  @media (max-width: 720px) {
+    .row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-block: 30px; }
+    .flow li { flex-basis: 100%; }
+    .flow li:not(:last-child)::after { content: "\2193"; right: auto; left: 18px; top: auto; bottom: -15px; transform: none; }
+    .flow { gap: 14px; }
+    .kv { grid-template-columns: minmax(0, 1fr); }
+    .kv dt { border-bottom: 0; padding-bottom: 0; }
+    .kv dd { padding-top: 2px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a, .copy { transition: color .15s, border-color .15s; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="mono" style="color:var(--muted)">Portfolio, November 2026</span>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#approach">How I work</a>
+      <a href="#about">Background</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <p class="role">Software engineer / React Native, React, TypeScript, Go</p>
+      <h1>Dominikus Adhitya Prabowo</h1>
+      <p class="lede">I build and maintain cross-platform apps: mobile in React Native, desktop in Electron, web in React and Next.js, and backend services in Go. Over five years I have shipped production apps to thousands of users, set up CI/CD, and written shared libraries other teams use. Outside work I build my own products to learn new stacks end to end.</p>
+      <div class="contact">
+        <span>Depok, Indonesia</span>
+        <span class="email"><span id="mail">dominikusaditpra@gmail.com</span><button class="copy" id="copy" type="button">Copy</button></span>
+        <a href="https://github.com/domibowo" rel="noopener">github.com/domibowo</a>
+        <a href="https://linkedin.com/in/dominikusaditya" rel="noopener">linkedin.com/in/dominikusaditya</a>
+      </div>
+      <dl class="skills">
+        <div><dt>Mobile and desktop</dt><dd>React Native, Hermes, Electron, Android (Kotlin), NativeWind</dd></div>
+        <div><dt>Web and frontend</dt><dd>React, Next.js, TypeScript, Vite, RTK Query, React Hook Form, Zod, Zustand</dd></div>
+        <div><dt>Backend and data</dt><dd>Go (Gin, GORM), PostgreSQL, SQLite, Firebase</dd></div>
+        <div><dt>Tooling</dt><dd>Docker, GitLab CI/CD, GitHub Actions, Azure DevOps, Gradle, Git</dd></div>
+      </dl>
+    </div>
+
+    <section id="work">
+      <h2 class="sec-title">Professional work</h2>
+      <article class="row">
+        <div class="rail">
+          <h3>Production mobile app revamp</h3>
+          <p class="tagline">PT Bussan Auto Finance, 2021 to present</p>
+          <span class="pill ok">In production</span>
+          <span class="private">Source code is private (employer-owned).</span>
+        </div>
+        <div class="story">
+          <p>I led the revamp of five production Android apps used by more than 10,000 staff, dealers and merchants across Indonesia. The work covered library migrations, build tooling and release management across all five.</p>
+          <h4>What I did</h4>
+          <ul class="points">
+            <li><b>Modernised the stack.</b> Replaced legacy libraries with stable alternatives (NativeWind, RTK Query, React Hook Form, Zod), which unblocked new feature work and cut crash rates.</li>
+            <li><b>Performance and engagement.</b> Enabled the Hermes engine and added push notifications with FCM.</li>
+            <li><b>Faster, safer builds.</b> Docker and GitLab CI/CD for consistent environments. Gradle-based environment isolation with react-native-config reduced build times and removed environment conflicts.</li>
+            <li><b>Shared libraries.</b> Built internal NPM packages (utilities and UI components) on an Azure DevOps feed. Several teams adopted them, which reduced duplicated code.</li>
+            <li><b>Compliance.</b> Moved the apps toward current Google Play requirements (SDK 36, 16 KB page size) and scripted release verification of the Android App Bundles.</li>
+            <li><b>Monitoring.</b> Firebase and Reactotron for analytics and issue tracking after launch.</li>
+          </ul>
+          <div class="stack"><span>React Native</span><span>TypeScript</span><span>NativeWind</span><span>RTK Query</span><span>Hermes</span><span>Docker</span><span>GitLab CI/CD</span><span>Azure DevOps</span><span>Firebase</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2 class="sec-title">Personal projects</h2>
+
+      <!-- Ledgr -->
+      <article class="row">
+        <div class="rail">
+          <h3>Ledgr</h3>
+          <p class="tagline">Desktop accounting app for Indonesian small businesses</p>
+          <span class="pill wip">In active development</span>
+          <a class="repo" href="https://github.com/domibowo/ledgr" rel="noopener">github.com/domibowo/ledgr</a>
+        </div>
+        <div class="story">
+          <p>Ledgr runs fully offline on a local SQLite database. It handles double-entry journals, ledgers and financial reports, and exports to Excel. I built it to go beyond mobile into desktop development.</p>
+          <h4>Architecture</h4>
+          <ol class="flow">
+            <li><b>React UI</b><span>pages, Zustand stores</span></li>
+            <li><b>Preload bridge</b><span>contextBridge API</span></li>
+            <li><b>IPC handlers</b><span>12 modules</span></li>
+            <li><b>SQLite</b><span>better-sqlite3, 14 tables</span></li>
+          </ol>
+          <p class="flow-note">The renderer never touches the database. Every read and write goes through a typed preload bridge to IPC handlers in the Electron main process. Foreign keys are enforced, and default companies and accounts are seeded on first run.</p>
+          <h4>What it does</h4>
+          <ul class="points">
+            <li><b>Core accounting.</b> Double-entry journal entries, chart of accounts, general ledger per account, accounting periods, multi-company with isolated data.</li>
+            <li><b>Reports to Excel.</b> Laba Rugi (P&amp;L), Neraca (balance sheet), Arus Kas (cash flow), trial balance, receivables aging and general ledger, with notes (CaLK) and equity-change sheets where relevant.</li>
+            <li><b>Also built.</b> Budgets, fixed assets, bank reconciliation, attachments, backup, emailing reports over SMTP, Indonesian and English translation, dark and light theme, in-app updates with electron-updater.</li>
+          </ul>
+          <h4>Smart import pipeline</h4>
+          <p>Accountants upload Excel files with inconsistent layouts, so the importer has to cope with that.</p>
+          <ul class="points" style="margin-top:10px">
+            <li>Header detection scans the first rows for Indonesian accounting terms (Debit, Kredit, Saldo, Uraian, Kode Akun) to guess columns.</li>
+            <li>A click-to-assign column mapper shows a live preview of the result.</li>
+            <li>Mapping profiles are saved by a structural fingerprint of the file, so the same template maps itself next time.</li>
+            <li>A staging table with a diff preview (new, changed, duplicate) shows what will change before anything is committed.</li>
+            <li>Deduplication uses a natural key (date, account code, amount, description), and debit or credit is inferred from a signed amount column.</li>
+            <li>Manual fixes are stored and re-applied on future uploads.</li>
+          </ul>
+          <h4>Status</h4>
+          <p>Dashboard cards still use sample data and are next, along with a downloadable import template and CI-driven auto-updates.</p>
+          <div class="stack"><span>Electron 30</span><span>React 18</span><span>React Router 7</span><span>Zustand</span><span>Tailwind 4</span><span>Vite</span><span>TypeScript</span><span>better-sqlite3</span><span>Recharts</span><span>ExcelJS</span></div>
+        </div>
+      </article>
+
+      <!-- sawahlunto -->
+      <article class="row">
+        <div class="rail">
+          <h3>sawahlunto.id</h3>
+          <p class="tagline">Bilingual tourism website for Sawahlunto, West Sumatra</p>
+          <span class="pill ok">Built for a national competition</span>
+          <a class="repo" href="https://github.com/domibowo/web-sawahlunto" rel="noopener">github.com/domibowo/web-sawahlunto</a>
+        </div>
+        <div class="story">
+          <p>Sawahlunto is a former colonial coal-mining town and a UNESCO World Heritage Site. I built the site for the Nusantara Digital City competition (Media Cloud Indonesia and PANDI, submission deadline 20 July 2026). Offline use was a core requirement, so it is a progressive web app.</p>
+          <h4>Architecture</h4>
+          <ol class="flow">
+            <li><b>Content as data</b><span>bilingual TS files</span></li>
+            <li><b>Next.js export</b><span>static, App Router</span></li>
+            <li><b>Docker and nginx</b><span>image on GHCR</span></li>
+            <li><b>VPS</b><span>deployed by Actions</span></li>
+          </ol>
+          <p class="flow-note">There is no backend. All content lives in typed data files where every text field is an id/en pair. Pages are generated at build time, and a GitHub Actions workflow builds the Docker image, pushes it to GitHub Container Registry and deploys it to a VPS over SSH.</p>
+          <h4>What it does</h4>
+          <ul class="points">
+            <li><b>Content.</b> History timeline with a detail page per event, culture, cuisine, destinations with practical info, innovation, and a sources page. Locale routing (<code>/id</code>, <code>/en</code>) with a language toggle.</li>
+            <li><b>Works offline.</b> A hand-written service worker (cache-first for static assets and pages, with an offline fallback page) and a web manifest so it can be installed on a phone.</li>
+            <li><b>Two maps.</b> A custom illustrated SVG map with clickable hotspots, and a real vector map (MapLibre GL with PMTiles) whose sprites the service worker pre-caches. The illustrated map does not depend on any live map service.</li>
+            <li><b>Visitor Q&amp;A widget.</b> A bilingual question-and-answer box that searches a curated set of answers locally with keyword matching, filterable by section. It uses no external AI service.</li>
+            <li><b>Performance.</b> Images converted to WebP by scripts in the repo, fonts through next/font, mobile-first layouts adapted for tablet and desktop.</li>
+          </ul>
+          <h4>How I built it</h4>
+          <p>I planned the work in sprints with a fixed feature-freeze date and kept AGENTS.md (project context), TODO.md (sprint plan) and DEV-CHECKLIST.md in the repo. I used Claude Code inside those rules. The plan reserved the last ten days before the deadline for review only, with no new features.</p>
+          <div class="stack"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind 4</span><span>MapLibre GL</span><span>PMTiles</span><span>Docker</span><span>nginx</span><span>GitHub Actions</span></div>
+        </div>
+      </article>
+
+      <!-- Mangaholic -->
+      <article class="row">
+        <div class="rail">
+          <h3>Mangaholic</h3>
+          <p class="tagline">Manga reader app for Android and iOS</p>
+          <span class="pill wip">In progress</span>
+          <a class="repo" href="https://github.com/domibowo/mangaholic" rel="noopener">github.com/domibowo/mangaholic</a>
+          <a class="repo" href="https://github.com/domibowo/mangadex-proxy" rel="noopener">github.com/domibowo/mangadex-proxy</a>
+        </div>
+        <div class="story">
+          <p>A mobile app for browsing and reading manga through the MangaDex API. Indonesian ISPs block MangaDex at DNS level, so a direct call from a phone in Indonesia fails. A small Cloudflare Worker proxy sits between the app and MangaDex to solve that.</p>
+          <h4>Architecture</h4>
+          <ol class="flow">
+            <li><b>React Native app</b><span>RTK Query, Redux</span></li>
+            <li><b>Cloudflare Worker</b><span>mangadex-proxy repo</span></li>
+            <li><b>MangaDex API</b><span>manga, chapters, pages</span></li>
+          </ol>
+          <p class="flow-note">The proxy is its own repository, so the worker can be deployed and fixed without shipping a new app build. The trade-off, recorded in the decision log, is one more piece of infrastructure to maintain.</p>
+          <h4>What it does</h4>
+          <ul class="points">
+            <li><b>Browse.</b> Two-column cover grid with a sticky genre filter built from the MangaDex tag list.</li>
+            <li><b>Search.</b> Debounced search (400 ms) that reuses the same grid component.</li>
+            <li><b>Detail.</b> Collapsible hero cover, synopsis, chapter list, and a bookmark button saved on the device (Redux Persist on MMKV).</li>
+            <li><b>Reader.</b> Page-by-page and continuous-scroll modes, with overlay controls instead of a header.</li>
+            <li><b>Design.</b> Three-tab navigation with no global header, NativeWind styling, custom fonts bundled natively.</li>
+          </ul>
+          <h4>An engineering story</h4>
+          <p>Some chapters are hosted on official third-party sites and open in an in-app WebView. One of those sites redirected to a spam page. Instead of assuming my code was at fault, I opened the same URL in the emulator's own Chrome and fetched it with curl. The redirect happened in the browser too, so the cause was the site's ad script and not the app. I then locked WebView navigation to the chapter's own domain.</p>
+          <h4>How I work on it</h4>
+          <p>Twelve numbered decisions are written down in DECISIONS.md, among them bare React Native over Expo, AniList over Jikan for anime data, and deferring anime to focus on manga. Items in TODO.md are only ticked after I have run them.</p>
+          <h4>Status</h4>
+          <p>Browse, Search, Detail and Reader work and are verified on an Android emulator. iOS builds link but have not been checked visually yet. The Library screen, dark mode, offline chapter cache and the anime tab are still to do.</p>
+          <div class="stack"><span>React Native 0.87</span><span>TypeScript</span><span>NativeWind 4</span><span>RTK Query</span><span>Redux Persist</span><span>MMKV</span><span>React Navigation</span><span>Cloudflare Workers</span></div>
+        </div>
+      </article>
+
+      <!-- Booking -->
+      <article class="row">
+        <div class="rail">
+          <h3>Booking Systems API</h3>
+          <p class="tagline">Go backend for booking time slots on resources</p>
+          <span class="pill wip">In progress</span>
+          <a class="repo" href="https://github.com/domibowo/booking-systems" rel="noopener">github.com/domibowo/booking-systems</a>
+        </div>
+        <div class="story">
+          <p>A REST API for booking time slots on resources such as a court, a room or a studio. Business owners set up venues, services and opening hours, and customers book available slots. I wrote it as a serious refresher on Go backend design, and the hard part is correctness under concurrent requests.</p>
+          <h4>Architecture</h4>
+          <ol class="flow">
+            <li><b>Gin handlers</b><span>routes, auth, Swagger</span></li>
+            <li><b>Services</b><span>business rules</span></li>
+            <li><b>GORM repositories</b><span>Postgres access</span></li>
+            <li><b>PostgreSQL</b><span>exclusion constraint</span></li>
+          </ol>
+          <p class="flow-note">Code is split by domain (auth, catalog, schedule, booking, health) with shared platform packages for config, database and the HTTP server. Interfaces are defined on the consumer side, so the booking service depends on small contracts instead of other modules' internals, which keeps it testable.</p>
+          <h4>Design decisions worth reading</h4>
+          <ul class="points">
+            <li><b>No double-booking, enforced by the database.</b> A PostgreSQL <code>EXCLUDE USING gist</code> constraint on resource and time range means two overlapping bookings cannot both commit, however requests interleave. I chose it over locking rows in application code, which is easy to get wrong for a slot that has no row yet.</li>
+            <li><b>Buffer time is part of the guarantee.</b> Each booking stores a <code>blocked_until</code> (end plus the resource's buffer), and the constraint checks that range.</li>
+            <li><b>Temporary holds.</b> A new booking starts as pending with an expiry. Expired holds are ignored in availability queries and swept inside the same transaction before an insert, so they never block a new booking.</li>
+            <li><b>Idempotent creates.</b> A client-supplied idempotency key returns the existing booking on retry instead of creating a second one.</li>
+            <li><b>Time zones handled properly.</b> Opening hours are local wall-clock times per resource (default Asia/Jakarta), converted to UTC when slots are computed, with per-date exceptions for holidays or shortened days.</li>
+            <li><b>Auth and roles.</b> JWT access tokens, rotating revocable refresh tokens, bcrypt passwords, and customer, owner and superadmin roles with ownership checks on every owner action.</li>
+          </ul>
+          <h4>API at a glance</h4>
+          <dl class="kv">
+            <dt>Auth</dt><dd>register, login, refresh, logout</dd>
+            <dt>Catalog</dt><dd>businesses, resources, services (public reads, owner writes)</dd>
+            <dt>Schedule</dt><dd>weekly hours, exceptions, settings, availability</dd>
+            <dt>Bookings</dt><dd>create, get, my history, business list with filters; confirm, cancel, complete, no-show</dd>
+            <dt>Ops</dt><dd>health live and ready, Swagger UI, structured JSON logs, graceful shutdown</dd>
+          </dl>
+          <h4>Status</h4>
+          <p>The core booking flow, auth and scheduling are implemented, with unit tests for slot computation, availability filtering and time-window handling. Payments and a background job that writes expired holds back to the database are not built yet. Local setup uses Docker Compose for Postgres.</p>
+          <div class="stack"><span>Go</span><span>Gin</span><span>GORM</span><span>pgx</span><span>PostgreSQL</span><span>btree_gist</span><span>JWT</span><span>bcrypt</span><span>OpenAPI (swaggo)</span><span>slog</span><span>Docker Compose</span></div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="rail">
+          <h3>Yrmholt</h3>
+          <p class="tagline">Retro viking-themed mobile game</p>
+          <a class="repo" href="https://github.com/domibowo/Yrmholt" rel="noopener">github.com/domibowo/Yrmholt</a>
+        </div>
+        <div class="story">
+          <p>Built in Unity and C# as a deliberate step outside my core stack, to check how fast I can become useful in an unfamiliar environment.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="approach">
+      <h2 class="sec-title">How I work</h2>
+      <article class="row">
+        <div class="rail"><h3>With AI as a design partner</h3></div>
+        <div class="story">
+          <p class="quote">I use Claude as a design partner, not a code generator. Before any code is written I set up steering files (AGENTS.md, TODO.md, DECISIONS.md), decide the architecture and folder boundaries myself, review changes before accepting them, and keep a written record of trade-offs. The decision log in Mangaholic and the sprint plan in sawahlunto.id are examples.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="about">
+      <h2 class="sec-title">Background</h2>
+      <article class="row">
+        <div class="rail"><h3>Education and certifications</h3></div>
+        <div class="story">
+          <ul class="small-list">
+            <li>B.Sc. Biology, Surya University (2014 to 2019), with a peer-reviewed publication.</li>
+            <li>AWS Cloud Practitioner Essentials. Android Development for Beginners (Dicoding). Career Management Essentials (IBM).</li>
+            <li>Languages: Indonesian (native), English (professional).</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <span>Dominikus Adhitya Prabowo</span>
+    <span><a href="https://github.com/domibowo" rel="noopener">GitHub</a> &middot; <a href="https://linkedin.com/in/dominikusaditya" rel="noopener">LinkedIn</a></span>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById("copy");
+    var mail = document.getElementById("mail");
+    if (!btn || !mail) return;
+    function selectText() {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.addEventListener("click", function () {
+      var text = mail.textContent;
+      var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { selectText(); btn.textContent = "Selected"; });
+      } else { selectText(); btn.textContent = "Selected"; }
+    });
+  })();
+</script>
