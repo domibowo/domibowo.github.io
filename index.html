@@ -119,6 +119,17 @@
   .quote { max-width: 66ch; font-size: 1.02rem; }
   .small-list { display: grid; gap: 12px; max-width: 70ch; }
 
+  .lbl { display: block; margin-top: 12px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+  .lbl + .repo { margin-top: 2px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { filter: brightness(1.08); }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 22px; }
+  .shots figure { margin: 0; min-width: 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+  .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
   footer { margin-top: 56px; padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
   @media (max-width: 720px) {
@@ -137,7 +148,7 @@
 
 <div class="wrap">
   <header class="top">
-    <span class="mono" style="color:var(--muted)">Portfolio, November 2026</span>
+    <span class="mono" style="color:var(--muted)">Portfolio, December 2026</span>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
       <a href="#projects">Projects</a>
@@ -161,7 +172,7 @@
         <div><dt>Mobile and desktop</dt><dd>React Native, Hermes, Electron, Android (Kotlin), NativeWind</dd></div>
         <div><dt>Web and frontend</dt><dd>React, Next.js, TypeScript, Vite, RTK Query, React Hook Form, Zod, Zustand</dd></div>
         <div><dt>Backend and data</dt><dd>Go (Gin, GORM), PostgreSQL, SQLite, Firebase</dd></div>
-        <div><dt>Tooling</dt><dd>Docker, GitLab CI/CD, GitHub Actions, Azure DevOps, Gradle, Git</dd></div>
+        <div><dt>Tooling</dt><dd>Docker, GitLab CI/CD, GitHub Actions, Azure DevOps, Cloudflare Pages, Vitest, Playwright, Git</dd></div>
       </dl>
     </div>
 
@@ -194,42 +205,66 @@
       <h2 class="sec-title">Personal projects</h2>
 
       <!-- Ledgr -->
-      <article class="row">
+      <article class="row" id="ledgr">
         <div class="rail">
           <h3>Ledgr</h3>
-          <p class="tagline">Desktop accounting app for Indonesian small businesses</p>
-          <span class="pill wip">In active development</span>
+          <p class="tagline">Accounting app for Indonesian small businesses, on desktop and in the browser</p>
+          <span class="pill ok">Live and usable</span>
+          <span class="lbl">Live demo</span>
+          <a class="repo" href="https://ledgr-kxj.pages.dev" rel="noopener">ledgr-kxj.pages.dev</a>
+          <span class="lbl">Handbook (Indonesian)</span>
+          <a class="repo" href="https://ledgr-handbook.pages.dev" rel="noopener">ledgr-handbook.pages.dev</a>
+          <span class="lbl">Source</span>
           <a class="repo" href="https://github.com/domibowo/ledgr" rel="noopener">github.com/domibowo/ledgr</a>
         </div>
         <div class="story">
-          <p>Ledgr runs fully offline on a local SQLite database. It handles double-entry journals, ledgers and financial reports, and exports to Excel. I built it to go beyond mobile into desktop development.</p>
+          <p>Ledgr is for small businesses that keep their books in Excel. It runs as a desktop app and as a browser edition that anyone can try without installing anything. Data stays on the user's own device. I also wrote a handbook, in Indonesian, that walks people through moving from Excel to Ledgr.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://ledgr-kxj.pages.dev" rel="noopener">Try the live demo</a>
+            <a class="btn" href="https://ledgr-handbook.pages.dev" rel="noopener">Read the handbook</a>
+          </div>
+          <div class="shots">
+            <figure>
+              <img src="img/ledgr-dashboard.webp" width="1200" height="750" alt="Ledgr dashboard for a sample company: totals for income, expenses, transaction count and net profit, a quarterly income versus expense chart and a list of recent transactions.">
+              <figcaption>Dashboard of the sample company.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/ledgr-report.webp" width="1200" height="750" alt="Ledgr profit and loss report for November 2026 with income and expense accounts, an estimated corporate income tax line and net profit, with Export Excel and Export PDF buttons.">
+              <figcaption>Profit and loss report, exportable to Excel and PDF.</figcaption>
+            </figure>
+          </div>
           <h4>Architecture</h4>
           <ol class="flow">
-            <li><b>React UI</b><span>pages, Zustand stores</span></li>
-            <li><b>Preload bridge</b><span>contextBridge API</span></li>
-            <li><b>IPC handlers</b><span>12 modules</span></li>
-            <li><b>SQLite</b><span>better-sqlite3, 14 tables</span></li>
+            <li><b>React UI</b><span>one codebase, two editions</span></li>
+            <li><b>Bridge</b><span>Electron preload or web bridge</span></li>
+            <li><b>Handlers</b><span>23 modules, shared</span></li>
+            <li><b>SQLite</b><span>better-sqlite3 or WebAssembly</span></li>
           </ol>
-          <p class="flow-note">The renderer never touches the database. Every read and write goes through a typed preload bridge to IPC handlers in the Electron main process. Foreign keys are enforced, and default companies and accounts are seeded on first run.</p>
+          <p class="flow-note">The same handlers run in both editions. On desktop they run in Electron's main process on better-sqlite3. In the browser they run in a Web Worker on SQLite compiled to WebAssembly, with data kept in the browser's private file system. To avoid forking the code, I wrote small browser stand-ins for electron, better-sqlite3, fs, path, crypto and os (same API, same error messages) and alias them in at build time, so the handlers compile unchanged for both editions. The web edition is a plain static site on Cloudflare Pages: no server, no account, nothing uploaded.</p>
           <h4>What it does</h4>
           <ul class="points">
-            <li><b>Core accounting.</b> Double-entry journal entries, chart of accounts, general ledger per account, accounting periods, multi-company with isolated data.</li>
-            <li><b>Reports to Excel.</b> Laba Rugi (P&amp;L), Neraca (balance sheet), Arus Kas (cash flow), trial balance, receivables aging and general ledger, with notes (CaLK) and equity-change sheets where relevant.</li>
-            <li><b>Also built.</b> Budgets, fixed assets, bank reconciliation, attachments, backup, emailing reports over SMTP, Indonesian and English translation, dark and light theme, in-app updates with electron-updater.</li>
+            <li><b>Books.</b> Double-entry journals (manual, imported from Excel, or read from a PDF invoice on desktop) with a draft and post workflow, recurring journals, chart of accounts, general ledger, period closing, fixed assets with monthly depreciation, budgets and bank reconciliation.</li>
+            <li><b>Receivables and payables.</b> Customers and vendors, settlements, and aging reports that tie out to the ledger.</li>
+            <li><b>Reports.</b> Profit and loss, balance sheet, cash flow, trial balance, VAT (PPN) and aging, exported to Excel and PDF.</li>
+            <li><b>Tax and payroll (beta).</b> PPh 23 and 4(2) withholding records, monthly return workpapers (SPT Masa), payroll with PPh 21, and filling the tax office's official Excel-to-XML templates for Coretax. These are calculation aids and not tax advice, and the Coretax files have not been tested on the real Coretax yet.</li>
+            <li><b>Also.</b> Multiple companies, Indonesian and English, dark and light theme, a one-click sample company, automatic database backup before updates that change the schema, and in-app updates on Windows.</li>
           </ul>
           <h4>Smart import pipeline</h4>
           <p>Accountants upload Excel files with inconsistent layouts, so the importer has to cope with that.</p>
           <ul class="points" style="margin-top:10px">
             <li>Header detection scans the first rows for Indonesian accounting terms (Debit, Kredit, Saldo, Uraian, Kode Akun) to guess columns.</li>
-            <li>A click-to-assign column mapper shows a live preview of the result.</li>
-            <li>Mapping profiles are saved by a structural fingerprint of the file, so the same template maps itself next time.</li>
-            <li>A staging table with a diff preview (new, changed, duplicate) shows what will change before anything is committed.</li>
-            <li>Deduplication uses a natural key (date, account code, amount, description), and debit or credit is inferred from a signed amount column.</li>
-            <li>Manual fixes are stored and re-applied on future uploads.</li>
+            <li>A click-to-assign column mapper shows a live preview, and mapping profiles are saved by a structural fingerprint of the file, so the same template maps itself next time.</li>
+            <li>A staging table with a diff preview (new, duplicate, possible duplicate, warning) shows what will change before anything is committed. Deduplication uses a natural key (date, account code, amount, description).</li>
+            <li>Debit or credit is inferred from a signed amount column, Indonesian number formats are read correctly, and an entry that does not balance is skipped with a reason.</li>
+            <li>Manual fixes are remembered and re-applied on future uploads. Imports can be saved as drafts for review, and official .xlsx templates are available for journals and the chart of accounts.</li>
           </ul>
+          <h4>Handbook</h4>
+          <p>A separate Docusaurus site in Indonesian for people moving from Excel. It has more than twenty pages: getting started, setting up a company and chart of accounts, moving data in, daily entries, tax and payroll, month-end close, and reference pages with an FAQ and a glossary. Most chapters open with a short "in Excel, in Ledgr" mapping. The annotated screenshots are retaken from the real web edition by a Playwright script, so they do not go stale when a screen changes. It deploys as its own Cloudflare Pages project.</p>
+          <h4>Quality</h4>
+          <p>26 unit test files (Vitest) cover tax, payroll, withholding, recurring journals, backups and report logic. A separate run exercises the real handlers on the WebAssembly adapter in Node, and an end-to-end script checks the sample company in the real Electron runtime.</p>
           <h4>Status</h4>
-          <p>Dashboard cards still use sample data and are next, along with a downloadable import template and CI-driven auto-updates.</p>
-          <div class="stack"><span>Electron 30</span><span>React 18</span><span>React Router 7</span><span>Zustand</span><span>Tailwind 4</span><span>Vite</span><span>TypeScript</span><span>better-sqlite3</span><span>Recharts</span><span>ExcelJS</span></div>
+          <p>Usable today. Open the live demo (it starts empty, and Settings then Data Contoh fills it with a sample company) or install the desktop app. The first desktop installers are not code-signed, so macOS and Windows show a one-time warning. In the browser, data stays in that browser on that device, so backups matter. Reading PDF documents, attachments, email and auto-update are desktop only. The tax and payroll modules are beta.</p>
+          <div class="stack"><span>Electron</span><span>React 18</span><span>TypeScript</span><span>Vite</span><span>SQLite</span><span>WebAssembly</span><span>Web Workers</span><span>Zustand</span><span>Tailwind 4</span><span>ExcelJS</span><span>Vitest</span><span>Playwright</span><span>Docusaurus</span><span>Cloudflare Pages</span></div>
         </div>
       </article>
 
